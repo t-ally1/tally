@@ -14,7 +14,7 @@ app.use(bodyParser.urlencoded({extended: true}));
 app.use(bodyParser.json());
 app.use(cookieParser());
 
-// Routers
+
 const storeRoutes = require('./routes/store');
 const adminRoutes = require('./routes/admin');
 const paymentRoutes = require('./routes/payment_moyasar');
