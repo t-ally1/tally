@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="stylesheet" href="/styles.css"/>
+<title>لوحة الإدارة</title>
+</head>
+<body>
+<h1>تسجيل دخول الإدارة</h1>
+<% if (typeof error !== 'undefined') { %><p><%= error %></p><% } %>
+<form method="post" action="/admin/login">
+  <input type="email" name="email" placeholder="البريد" required/>
+  <input type="password" name="password" placeholder="كلمة المرور" required/>
+  <button type="submit">دخول</button>
+</form>
+<p>بيانات افتراضية: admin@tallystore.local / admin123</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="stylesheet" href="/styles.css"/>
+<title>TallyStore</title>
+</head>
+<body>
+<header>
+  <h1>متجر تالي – منتجات رقمية</h1>
+  <nav><a href="/">الصفحة الرئيسية</a> | <a href="/admin">لوحة الإدارة</a></nav>
+</header>
+
+<section class="grid">
+  <% products.forEach(p => { %>
+    <article class="card">
+      <h3><a href="/product/<%= p.slug %>"><%= p.title %></a></h3>
+      <p><%= p.description %></p>
+      <strong><%= (p.price_cents/100).toFixed(2) %> SAR</strong>
+      <form action="/cart/add" method="post">
+        <input type="hidden" name="product_id" value="<%= p.id %>"/>
+        <input type="email" name="email" placeholder="بريدك لتسليم المنتج" required/>
+        <button type="submit">شراء</button>
+      </form>
+    </article>
+  <% }) %>
+</section>
+
+<footer>© <script>document.write(new Date().getFullYear())</script> TallyStore</footer>
+</body>
+</html>

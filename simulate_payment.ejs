@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="stylesheet" href="/styles.css"/>
+<title>محاكاة الدفع</title>
+</head>
+<body>
+<h1>محاكاة صفحة الدفع</h1>
+<p>المبلغ: <%= (amount/100).toFixed(2) %> SAR</p>
+<p>طلب رقم: <code><%= order_uuid %></code></p>
+<form method="post" action="/webhook/moyasar">
+  <input type="hidden" name="order_uuid" value="<%= order_uuid %>"/>
+  <input type="hidden" name="status" value="paid"/>
+  <button type="submit">تأكيد الدفع (اختبار)</button>
+</form>
+<p>بعد الدمج الفعلي مع Moyasar سيتم تحويل العميل لصفحة الدفع الخاصة بهم.</p>
+</body>
+</html>

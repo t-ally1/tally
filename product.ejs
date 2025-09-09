@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="stylesheet" href="/styles.css"/>
+<title><%= p.title %> - TallyStore</title>
+</head>
+<body>
+<header><a href="/">← رجوع</a></header>
+<main>
+  <h1><%= p.title %></h1>
+  <p><%= p.description %></p>
+  <p><strong>السعر:</strong> <%= (p.price_cents/100).toFixed(2) %> SAR</p>
+  <form action="/cart/add" method="post">
+    <input type="hidden" name="product_id" value="<%= p.id %>"/>
+    <input type="email" name="email" placeholder="بريدك لتسليم المنتج" required/>
+    <button type="submit">شراء الآن</button>
+  </form>
+</main>
+</body>
+</html>

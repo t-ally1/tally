@@ -1,0 +1,8 @@
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:20px;line-height:1.8}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border:1px solid #ddd;border-radius:10px;padding:16px}
+input,button{padding:10px;margin-top:8px;width:100%}
+button{cursor:pointer}
+footer{margin-top:40px;border-top:1px solid #eee;padding-top:10px;font-size:.9em;color:#666}
